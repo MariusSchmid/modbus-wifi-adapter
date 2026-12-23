@@ -1,0 +1,32 @@
+# Target: ESP32-C6 (ESP32-C6-Zero-M)
+CONFIG_IDF_TARGET="esp32c6"
+
+# 4 MB flash on the ESP32-C6-Zero-M
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# 1 ms tick for precise UART / button / LED timing
+CONFIG_FREERTOS_HZ=1000
+
+# Main task only does setup; the work happens in dedicated tasks
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+# Captive portal HTTP server: browsers/phones send large request headers
+# (cookies, sec-ch-ua, captive-portal probes). The default is only 512 bytes and
+# esp_http_server then answers "431 Header fields are too long".
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=4096
+CONFIG_HTTPD_MAX_URI_LEN=1024
+
+# Networking
+CONFIG_LWIP_MAX_SOCKETS=12
+CONFIG_LWIP_SO_REUSE=y
+
+# Reboot on panic during development, print the reason
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+
+# Size optimisation keeps the image small enough for the default partition table
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Wi-Fi
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16

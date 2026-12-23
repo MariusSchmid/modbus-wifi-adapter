@@ -1,0 +1,19 @@
+# ESP-IDF build output and generated configuration
+/build/
+/sdkconfig
+/sdkconfig.old
+/managed_components/
+/dependencies.lock
+
+# Build / serial logs and downloaded reference material
+/build_log.txt
+/serial_log.txt
+/foxess_protocol.txt
+
+# Local Home Assistant test instance (contains secrets/accounts) and the cloned integration
+/ha-test/config/
+/ha-test/foxess_repo/
+/ha-test/relay.log
+/ha-test/relay.err
+__pycache__/
+*.pyc
