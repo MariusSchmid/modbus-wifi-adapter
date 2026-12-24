@@ -13,8 +13,10 @@ See [PLAN.md](PLAN.md) for the full design.
 
 ![Pinout and wiring](pinout.svg)
 
-> The diagram is exported from [`pinout.drawio`](pinout.drawio) as an editable SVG — open
-> `pinout.svg` in draw.io to edit it, then re-export over the same file.
+> The diagram is exported from [`pinout.drawio`](pinout.drawio) as an editable SVG with a
+> white background — open `pinout.svg` in draw.io to edit it, then re-export with
+> `python tools/export_drawio.py pinout` (uses draw.io headless in Docker and keeps the
+> white background).
 
 ## Hardware
 
