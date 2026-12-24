@@ -6,15 +6,17 @@
 #include "esp_err.h"
 
 /*
- * Byte-level UART wiring to a MAX485 (5 V part):
- *   ESP32 TX  GPIO4 -> MAX485 DI
- *   ESP32 RX  GPIO5 <- MAX485 RO (through 10k/20k divider, 5 V -> 3.3 V)
- *   ESP32 RTS GPIO6 -> MAX485 DE + RE (tied together, driven by UART RS485 mode)
+ * Byte-level UART wiring to a MAX485 (5 V part), ESP32-C6-Zero-M header pins:
+ *   ESP32 TX  GPIO4 (left header)  -> MAX485 DI
+ *   ESP32 RX  GPIO5 (left header)  <- MAX485 RO (through 10k/20k divider, 5 V -> 3.3 V)
+ *   ESP32 RTS GPIO3 (left header)  -> MAX485 DE + RE (tied together, driven by UART RS485 mode)
+ *
+ * GPIO6 is only available as a rear solder pad on the ESP32-C6-Zero-M, so it is not used.
  */
 #define RS485_UART_PORT  1
 #define RS485_PIN_TX     4
 #define RS485_PIN_RX     5
-#define RS485_PIN_DE     6
+#define RS485_PIN_DE     3
 
 #define RS485_RTU_MAX_FRAME 256
 

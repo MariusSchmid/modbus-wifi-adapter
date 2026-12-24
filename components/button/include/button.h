@@ -7,9 +7,11 @@
 
 /*
  * Active-low push button between the GPIO and GND.
- * Default pin: GPIO7 (not a strapping pin, safe to hold during power-on).
+ * Default pin: GPIO9 = onboard BOOT button of the ESP32-C6-Zero-M.
+ * Note: GPIO9 is also a strapping pin - holding BOOT while RESET/power-on enters
+ * download mode. During normal operation holding it for 5 s triggers the factory reset.
  */
-#define BUTTON_DEFAULT_PIN    GPIO_NUM_7
+#define BUTTON_DEFAULT_PIN    GPIO_NUM_9
 #define BUTTON_DEFAULT_HOLD_MS 5000
 
 typedef void (*button_hold_cb_t)(void);

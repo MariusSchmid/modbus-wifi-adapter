@@ -8,7 +8,7 @@
  *   - WiFi configured:
  *       station mode -> automatic connect -> Modbus TCP gateway on port 502
  *       (RTU over TCP optional). If WiFi is unreachable for ~60 s, the setup AP returns.
- *   - Button (GPIO7) held for 5 s:
+ *   - Onboard BOOT button (GPIO9) held for 5 s:
  *       erase all settings from NVS and reboot into setup AP mode.
  */
 #include <stdio.h>
@@ -233,7 +233,7 @@ void app_main(void)
 
     status_led_init();
 
-    /* Factory reset button: GPIO7 to GND, hold 5 s */
+    /* Factory reset button: onboard BOOT button (GPIO9), hold 5 s */
     ESP_ERROR_CHECK(button_init(BUTTON_DEFAULT_PIN, BUTTON_DEFAULT_HOLD_MS,
                                 on_factory_reset_hold, on_button_state));
 

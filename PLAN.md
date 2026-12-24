@@ -51,7 +51,7 @@ the MAX485 input thresholds are VIH = 2.0 V min / VIL = 0.8 V max.
 | GND | Board GND | Common ground mandatory |
 | DI | GPIO 4 (UART TX) | direct |
 | RO | GPIO 5 (UART RX) via **10 kΩ / 20 kΩ divider** | 5 V → 3.33 V (18 kΩ → 3.21 V) |
-| DE + RE | GPIO 6 (UART RTS) | tied together, driven by UART RS485 half-duplex mode |
+| DE + RE | GPIO 3 (UART RTS) | tied together, driven by UART RS485 half-duplex mode |
 | A / B | RS485 bus A–A, B–B | enable 120 Ω terminator if end of bus |
 | — | 100 nF VCC–GND near MAX485 | optional decoupling |
 
@@ -69,8 +69,8 @@ MAX485 RO ──[ 10 kΩ ]──┬── ESP32 GPIO5 (UART RX)
 |---|---|---|
 | UART TX → MAX485 DI | GPIO 4 | |
 | UART RX ← MAX485 RO | GPIO 5 | via divider |
-| DE+RE | GPIO 6 (UART RTS) | `UART_MODE_RS485_HALF_DUPLEX` |
-| Button | GPIO 7 → GND | internal pull-up, debounced (not a strapping pin) |
+| DE+RE | GPIO 3 (UART RTS) | `UART_MODE_RS485_HALF_DUPLEX` |
+| Button | GPIO 9 (onboard BOOT button) | internal pull-up, debounced; strapping pin (hold at reset = download mode) |
 | Status | onboard RGB LED (GPIO 8) if present | see LED patterns |
 
 > Verify all GPIO choices against the ESP32-C6-Zero-M silkscreen/schematic before soldering;
@@ -101,8 +101,11 @@ MAX485 RO ──[ 10 kΩ ]──┬── ESP32 GPIO5 (UART RX)
 
 ### 3.2 Button / factory reset
 
-- Active-low button on GPIO 7 with internal pull-up, debounced in software (GPIO 9 is the
-  BOOT strapping pin on the ESP32-C6, so it is avoided).
+- Active-low button: the onboard BOOT button on GPIO 9, internal pull-up, debounced in
+  software. GPIO 9 is the BOOT strapping pin, so holding it during reset still enters
+  download mode; during normal operation a 5 s hold triggers the factory reset.
+- ESP32-C6-Zero-M note: GPIO 6/7/23 are only rear solder pads, not on the headers; the
+  header pins GPIO0–5, TX/RX, GPIO14/15 and GPIO18–22 are used instead.
 - Hold timer ≥ 5000 ms triggers factory reset:
   1. LED rapid blink while held (feedback that the timer is running).
   2. Erase config NVS namespace (all settings).

@@ -11,6 +11,11 @@ simultaneous clients, serialised RS485 access (no crossed responses).
 
 See [PLAN.md](PLAN.md) for the full design.
 
+![Pinout and wiring](pinout.svg)
+
+> The diagram is exported from [`pinout.drawio`](pinout.drawio) as an editable SVG — open
+> `pinout.svg` in draw.io to edit it, then re-export over the same file.
+
 ## Hardware
 
 | MAX485 pin | Connect to | Notes |
@@ -19,7 +24,7 @@ See [PLAN.md](PLAN.md) for the full design.
 | GND | Board GND | common ground |
 | DI | GPIO 4 (UART TX) | direct |
 | RO | GPIO 5 (UART RX) via **10 kΩ / 20 kΩ divider** | 5 V → 3.33 V |
-| DE + RE (tied) | GPIO 6 (UART RTS) | driven automatically by UART RS485 mode |
+| DE + RE (tied) | GPIO 3 (UART RTS) | driven automatically by UART RS485 mode |
 | A / B | RS485 bus A–A, B–B | enable 120 Ω terminator at bus end |
 | — | 100 nF between VCC and GND near MAX485 | optional |
 
@@ -33,11 +38,14 @@ MAX485 RO ──[ 10 kΩ ]──┬── ESP32 GPIO5 (UART RX)
                       GND
 ```
 
-Button: **GPIO 7 ↔ GND** (momentary, internal pull-up).
+Button: the onboard **BOOT button (GPIO 9)** — hold it for 5 s to factory reset. GPIO 9 is
+a strapping pin, so holding BOOT while pressing RESET/power-on still enters download mode.
 Status LED: onboard WS2812 RGB on **GPIO 8**.
 
-> Check the ESP32-C6-Zero-M pinout/schematic before soldering. GPIO 9 is the BOOT
-> strapping pin and is deliberately not used.
+> ESP32-C6-Zero-M (Waveshare header version) pinout: the headers expose GPIO0–5, TX/RX,
+> GPIO14/15 and GPIO18–22. **GPIO6, GPIO7 and GPIO23 are rear solder pads only**, which is
+> why DE/RE uses GPIO 3 and the factory reset uses the onboard BOOT button instead of
+> extra pins. All RS485 signals above are on the left header.
 
 ## Building
 

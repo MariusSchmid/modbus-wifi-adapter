@@ -31,13 +31,14 @@ static esp_err_t led_write(uint8_t r, uint8_t g, uint8_t b)
     if (!s_ready) {
         return ESP_ERR_INVALID_STATE;
     }
-    /* WS2812 expects GRB byte order, MSB first */
-    uint8_t grb[3] = {g, r, b};
+    /* The RGB LED fitted on the ESP32-C6-Zero-M is RGB-ordered (not the usual GRB):
+     * sending GRB made "connected" (green) show up red. Send R, G, B in that order. */
+    uint8_t rgb[3] = {r, g, b};
     rmt_transmit_config_t tx_cfg = {
         .loop_count = 0,
         .flags = {.eot_level = 0},
     };
-    esp_err_t err = rmt_transmit(s_chan, s_encoder, grb, sizeof(grb), &tx_cfg);
+    esp_err_t err = rmt_transmit(s_chan, s_encoder, rgb, sizeof(rgb), &tx_cfg);
     if (err == ESP_OK) {
         rmt_tx_wait_all_done(s_chan, pdMS_TO_TICKS(50));
     }
